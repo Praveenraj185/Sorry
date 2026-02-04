@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: Arial, sans-serif;
+  overflow:hidden;
+}
+
+/* Card */
+.card{
+  background:white;
+  padding:36px;
+  border-radius:22px;
+  text-align:center;
+  width:90%;
+  max-width:380px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  z-index:2;
+}
+
+h1{
+  font-size:1.8rem;
+  margin-bottom:30px;
+}
+
+/* Buttons */
+button{
+  padding:12px 24px;
+  font-size:1rem;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.yes{
+  background:#ff5e8e;
+  color:white;
+  margin-right:20px;
+}
+
+.no{
+  background:#ddd;
+  color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1 id="question"></h1>
+  <button class="yes" id="yesBtn">YES</button>
+  <button class="no" id="noBtn">NO</button>
+</div>
+
+<script>
+const question = document.getElementById("question");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let step = 0;
+
+/* Move button anywhere but visible */
+function escape(btn){
+  const padding = 20;
+  const x = Math.random() * (window.innerWidth - btn.offsetWidth - padding);
+  const y = Math.random() * (window.innerHeight - btn.offsetHeight - padding);
+
+  btn.style.position = "fixed";
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+/* Reset button position */
+function resetButtons(){
+  yesBtn.style.position = "static";
+  noBtn.style.position = "static";
+}
+
+/* Load each step */
+function loadStep(){
+  resetButtons();
+
+  if(step === 0){
+    question.innerText = "Are you still angry with me?";
+    yesBtn.onmouseenter = () => escape(yesBtn);
+    noBtn.onmouseenter = null;
+  }
+
+  if(step === 1){
+    question.innerText = "Do you love me?";
+    noBtn.onmouseenter = () => escape(noBtn);
+    yesBtn.onmouseenter = null;
+  }
+
+  if(step === 2){
+    question.innerText = "Will you accept my sorry?";
+    noBtn.onmouseenter = () => escape(noBtn);
+    yesBtn.onmouseenter = null;
+  }
+
+  if(step === 3){
+    document.getElementById("card").innerHTML = `
+      <h1>
+        I LOVEEEE YOUUUUUU PAPAAAAAAA...!!<br><br>
+        SORRYYYYYYYYYY ❤️🧸
+      </h1>
+    `;
+  }
+}
+
+/* Click rules */
+yesBtn.onclick = () => {
+  if(step === 0) return;
+  step++;
+  loadStep();
+};
+
+noBtn.onclick = () => {
+  if(step === 1 || step === 2) return;
+  step++;
+  loadStep();
+};
+
+loadStep();
+</script>
+
+</body>
+</html>
